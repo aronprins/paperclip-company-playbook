@@ -19,6 +19,9 @@ playbook/
     │   ├── HEARTBEAT.md   ← CEO heartbeat state machine (12 steps)
     │   ├── AGENTS.md      ← CEO context, team roster, quality gate
     │   └── TOOLS.md       ← API endpoints, email, file system
+    ├── manager-agent/
+    │   ├── AGENTS.md      ← Manager identity, team roster, department QC gate
+    │   └── HEARTBEAT.md   ← Manager heartbeat with team oversight + QC steps
     ├── worker-agent/
     │   ├── AGENTS.md      ← Worker identity, DoD, communication protocol
     │   └── HEARTBEAT.md   ← Worker heartbeat with self-check step
@@ -64,6 +67,8 @@ Before your company starts operating, every file below must exist. A missing fil
 | `agents/ceo/HEARTBEAT.md` | [`templates/ceo/HEARTBEAT.md`](templates/ceo/HEARTBEAT.md) | Skipped quality checks, no feedback loops |
 | `agents/ceo/AGENTS.md` | [`templates/ceo/AGENTS.md`](templates/ceo/AGENTS.md) | Wrong delegations, lost context |
 | `agents/ceo/TOOLS.md` | [`templates/ceo/TOOLS.md`](templates/ceo/TOOLS.md) | Wrong tools, missed API capabilities |
+| `agents/[manager-role]/AGENTS.md` | [`templates/manager-agent/AGENTS.md`](templates/manager-agent/AGENTS.md) | CEO becoming the only quality gate; no department-level QC |
+| `agents/[manager-role]/HEARTBEAT.md` | [`templates/manager-agent/HEARTBEAT.md`](templates/manager-agent/HEARTBEAT.md) | Manager forwarding agent output unverified; silent worker blocks |
 | `agents/[role]/AGENTS.md` | [`templates/worker-agent/AGENTS.md`](templates/worker-agent/AGENTS.md) | Vague ownership, no definition of done |
 | `agents/[role]/HEARTBEAT.md` | [`templates/worker-agent/HEARTBEAT.md`](templates/worker-agent/HEARTBEAT.md) | Agents marking broken work as "done" |
 
@@ -192,13 +197,19 @@ mkdir -p docs
 - `AGENTS.md` — fill in team roster, company context
 - `TOOLS.md` — fill in API details, email addresses, file paths
 
-**6. Set up worker agents** — for each role, `mkdir -p agents/[role-slug]/memory` and copy both files from [`templates/worker-agent/`](templates/worker-agent/):
+**6. (Optional) Set up manager agents** — if your team has 4+ workers or distinct departments, `mkdir -p agents/[manager-slug]/memory` and copy both files from [`templates/manager-agent/`](templates/manager-agent/):
+- `AGENTS.md` — fill in department scope, team roster (the workers who report to this manager), reporting line to CEO
+- `HEARTBEAT.md` — customize department QC red flags, pre-delegation gate, self-check items
+- Update workers' `AGENTS.md` to report to the manager, not the CEO
+- Update the CEO's `AGENTS.md` org chart to reflect the new layer
+
+**7. Set up worker agents** — for each role, `mkdir -p agents/[role-slug]/memory` and copy both files from [`templates/worker-agent/`](templates/worker-agent/):
 - `AGENTS.md` — customize identity, responsibilities, DoD
 - `HEARTBEAT.md` — customize self-check items, anti-patterns, technical references
 
-**7. Create Phase 1 backlog** in Paperclip: goal -> projects -> issues, all linked.
+**8. Create Phase 1 backlog** in Paperclip: goal -> projects -> issues, all linked.
 
-**8. Start CEO heartbeat** and verify the first cycle:
+**9. Start CEO heartbeat** and verify the first cycle:
 - [ ] CEO read PROJECT-INVENTORY.md
 - [ ] CEO checked Gmail with correct prefix
 - [ ] CEO did NOT create tasks outside the Phase backlog
@@ -221,6 +232,15 @@ Before deploying any agent, verify these items. A missing item is a future quali
 - [ ] HEARTBEAT.md has Anti-Drift Check (Step 6)
 - [ ] HEARTBEAT.md references PROJECT-INVENTORY.md in Step 1
 - [ ] HEARTBEAT.md has email dedup rules
+
+### Manager agents (if using a department layer)
+- [ ] AGENTS.md has reporting line (to CEO, NOT to Founder)
+- [ ] AGENTS.md has "What I Don't Do" including "forward agent output without verifying"
+- [ ] HEARTBEAT.md has Department Quality Control Gate (Step 5) with red flags table
+- [ ] HEARTBEAT.md has Pre-Delegation Gate (4 questions before assigning tasks)
+- [ ] HEARTBEAT.md has "if team queue is empty, report idle to CEO — do not generate work"
+- [ ] HEARTBEAT.md has anti-patterns table (even if empty)
+- [ ] Workers' AGENTS.md lists manager (not CEO) as their reporting line
 
 ### Worker agents
 - [ ] AGENTS.md has reporting line (to manager, NOT to Founder)
