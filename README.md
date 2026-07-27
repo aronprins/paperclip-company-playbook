@@ -103,8 +103,8 @@ The HEARTBEAT is a state machine — 12 steps, always in the same order, no shor
 |------|-------------|-----------------|
 | **Step 1 — Orient** | Read memory + PROJECT-INVENTORY before doing anything | Duplicate work, stale context |
 | **Step 3.5 — Pre-Creation Gate** | 4 questions before creating any task | Busywork, vague tasks, duplicates |
-| **Step 4 — Quality Control Gate** | Verify every deliverable via WebFetch before emailing Founder | CEO-as-postman, Founder-as-QA |
-| **Step 6 — Anti-Drift Check** | "Am I about to email done without checking?" | Habit regression |
+| **Step 4 — Quality Control Gate** | Verify every deliverable via WebFetch before reporting to the Founder | CEO-as-postman, Founder-as-QA |
+| **Step 6 — Anti-Drift Check** | "Am I about to report done without checking?" | Habit regression |
 | **Step 9 — Feedback Loop** | After every Founder correction: update instructions, log, verify | Same mistake repeating |
 
 **Step 4 is the highest-impact step.** In production, a CEO had this rule written down but executed zero verification checks over 8 days. The Founder found every bug on the live site — 15+ issues. Making this a numbered, blocking step (not a footnote) eliminates ~60% of rework.
@@ -149,6 +149,8 @@ Plus an **anti-patterns table** — starts empty, grows as mistakes happen. This
 This file answers the question every agent should ask before starting work: *"Does this already exist?"*
 
 Without it, agents recreate existing deliverables, use wrong product names, or build things that contradict the Founder's vision. The CEO must read this file before every delegation (Step 1 of the HEARTBEAT).
+
+Paperclip tracks issues, not deliverables — there is still no native cross-issue registry of what exists and where it lives. This file remains hand-maintained, and it remains the highest-value mechanism here.
 
 ---
 
@@ -265,7 +267,7 @@ Before deploying any agent, verify these items. A missing item is a future quali
 
 4. **PROJECT-INVENTORY.md as mandatory reading.** Prevents duplicate deliverables. Agents that don't know what exists will recreate it.
 
-5. **Verification evidence in every "done" email.** Requiring the CEO to state what they checked forces actual verification.
+5. **Verification evidence in every "done" report.** Requiring the CEO to state what they checked forces actual verification.
 
 ### What fails
 

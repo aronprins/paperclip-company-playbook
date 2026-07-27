@@ -6,6 +6,8 @@ A mandatory skill for closing the loop after every Founder correction. Ensures m
 
 When the Founder points out a mistake, this skill ensures the correction is permanently captured in agent instructions, preventing the same error from recurring. Without this, corrections are acknowledged but not embedded — leading to repeated failures.
 
+Nothing in the platform propagates a correction into an agent's instructions. A comment is a message, not a behaviour change: this loop only closes because someone runs it.
+
 ## Procedure
 
 ### After every Founder correction (MANDATORY)

@@ -6,6 +6,8 @@ A mandatory verification skill for CEO agents. Ensures every deliverable is pers
 
 The Quality Control Gate is the highest-impact step in the CEO heartbeat. It prevents the CEO from acting as a postman who forwards agent output unchecked. Every "done" report must include verification evidence.
 
+Paperclip does not verify deliverables for you — it moves work items and messages. This gate is still entirely on the CEO, on any coordination channel.
+
 ## Procedure
 
 ### 1. Verify the deliverable yourself
@@ -31,8 +33,8 @@ The Quality Control Gate is the highest-impact step in the CEO heartbeat. It pre
 
 ### 3. Decision
 
-- **ALL checks pass:** Report to Founder with evidence (URL checked, what was verified, what was seen)
-- **ANY check fails:** Do NOT email the Founder. Reopen the issue, comment with what failed, reassign to the agent.
+- **ALL checks pass:** Report to the Founder with evidence (URL checked, what was verified, what was seen)
+- **ANY check fails:** Do NOT report it done — on any channel. Reopen the issue, comment with what failed, reassign to the agent.
 
 ## Applicable Roles
 

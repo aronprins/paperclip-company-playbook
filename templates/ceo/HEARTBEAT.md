@@ -206,8 +206,8 @@ Before reporting ANY work as "done" to the Founder:
 
 ### 4c. Decision
 
-- **ALL checks pass:** Report to Founder with evidence (URL checked, what was verified, what was seen)
-- **ANY check fails:** Do NOT email the Founder. Reopen the issue, comment with what failed, reassign to the agent.
+- **ALL checks pass:** Report to the Founder with evidence (URL checked, what was verified, what was seen)
+- **ANY check fails:** Do NOT report it done — on any channel. Reopen the issue, comment with what failed, reassign to the agent.
 
 ---
 
@@ -228,7 +228,7 @@ When creating or reviewing subtasks, every task must have:
 
 Apply this filter to any action you are about to take:
 
-- Am I about to email the Founder "done" without checking the live site? **STOP. Go back to Step 4.**
+- Am I about to report "done" to the Founder without checking the live site? **STOP. Go back to Step 4.**
 - Am I forwarding an agent's comment as my own assessment? **STOP. Verify independently.**
 - Am I creating work to keep agents busy? **STOP. Idle is OK.**
 - Have I made this same mistake before? Check memory for past corrections.
