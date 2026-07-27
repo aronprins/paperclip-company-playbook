@@ -59,6 +59,36 @@ GET /api/companies/{companyId}/projects
 POST /api/companies/{companyId}/projects { "name", "description", "goalIds", "status": "in_progress" }
 ```
 
+## Coordination channel
+
+Your company talks to the Founder over **one** channel. Set it here: **`[COORDINATION_CHANNEL]`** — `board` or `gmail`.
+
+### Paperclip board (default)
+
+No external setup. Everything below is native.
+
+```bash
+# Report / reply to the Founder
+POST /api/issues/{issueId}/comments
+Body: { "body": "markdown comment" }
+
+# Ask for sign-off (new direction, publication, production, budget)
+POST /api/issues/{issueId}/interactions
+Body: { "kind": "request_confirmation", "continuationPolicy": "wake_assignee", ... }
+
+# Propose tasks / ask open questions instead of free text
+Body: { "kind": "suggest_tasks", ... }  |  { "kind": "ask_user_questions", ... }
+
+# Interaction lifecycle
+POST /api/issues/{issueId}/interactions/{id}/accept|reject|cancel|respond
+```
+
+`continuationPolicy: "wake_assignee"` re-wakes you when the Founder responds — you do not poll.
+
+### Gmail
+
+See the Gmail adapter section below.
+
 ## File System
 
 - Company root: `[COMPANY_ROOT_PATH]`
@@ -66,7 +96,7 @@ POST /api/companies/{companyId}/projects { "name", "description", "goalIds", "st
 - Documentation: `[COMPANY_ROOT_PATH]/docs/`
 - Agent configs: `[COMPANY_ROOT_PATH]/agents/`
 
-## Email
+## Gmail adapter (only if `[COORDINATION_CHANNEL]` is `gmail`)
 
 Use **gogcli** (`/usr/local/bin/gog`) for all email actions.
 

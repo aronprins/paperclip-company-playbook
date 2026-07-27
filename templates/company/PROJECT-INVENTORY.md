@@ -4,6 +4,8 @@
 
 This document is the authoritative index of work already completed. Before doing anything, check here to avoid recreating existing work.
 
+Paperclip tracks issues, not deliverables: there is no native cross-issue registry that answers "does this already exist, and where does it live?". That gap is why this file is hand-maintained — and why it is the single highest-value mechanism in the playbook.
+
 ---
 
 ## What We Are

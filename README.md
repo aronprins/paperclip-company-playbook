@@ -16,9 +16,9 @@ playbook/
 └── templates/
     ├── ceo/
     │   ├── SOUL.md        ← CEO identity, beliefs, anti-patterns
-    │   ├── HEARTBEAT.md   ← CEO heartbeat state machine (12 steps)
+    │   ├── HEARTBEAT.md   ← CEO heartbeat state machine (13 steps)
     │   ├── AGENTS.md      ← CEO context, team roster, quality gate
-    │   └── TOOLS.md       ← API endpoints, email, file system
+    │   └── TOOLS.md       ← API endpoints, coordination channel, file system
     ├── worker-agent/
     │   ├── AGENTS.md      ← Worker identity, DoD, communication protocol
     │   └── HEARTBEAT.md   ← Worker heartbeat with self-check step
@@ -49,6 +49,17 @@ The templates are designed to be filled in, not read as-is. Every `[BRACKET]` is
 > If either layer is missing, the Founder becomes the QA department.
 
 This principle drives every template in this playbook.
+
+---
+
+## The coordination channel (pick one)
+
+The Founder and the CEO talk over exactly one **coordination channel**. Pick it before you start, and wire the heartbeat to it:
+
+- **Paperclip board (recommended default).** Issue comments plus interactions (`request_confirmation`, `suggest_tasks`, `ask_user_questions`). Nothing external to set up, and approvals are resumable — the assignee is re-woken when the Founder responds.
+- **Gmail via gogcli.** For teams that prefer email. Needs a Gmail label, a filter, and the `[PREFIX]` subject convention. See the Gmail adapter appendix in [`templates/ceo/TOOLS.md`](templates/ceo/TOOLS.md).
+
+Everything else in this playbook is channel-neutral. Where a step says "report to the Founder", read it as "on your coordination channel" — the verification that has to happen *before* the report never changes.
 
 ---
 
@@ -84,7 +95,7 @@ Key sections:
 
 ### The CEO HEARTBEAT ([`templates/ceo/HEARTBEAT.md`](templates/ceo/HEARTBEAT.md))
 
-The HEARTBEAT is a state machine — 12 steps, always in the same order, no shortcuts. This is where quality control lives.
+The HEARTBEAT is a state machine — 13 steps, always in the same order, no shortcuts. This is where quality control lives.
 
 **The 5 steps that matter most:**
 
@@ -92,8 +103,8 @@ The HEARTBEAT is a state machine — 12 steps, always in the same order, no shor
 |------|-------------|-----------------|
 | **Step 1 — Orient** | Read memory + PROJECT-INVENTORY before doing anything | Duplicate work, stale context |
 | **Step 3.5 — Pre-Creation Gate** | 4 questions before creating any task | Busywork, vague tasks, duplicates |
-| **Step 4 — Quality Control Gate** | Verify every deliverable via WebFetch before emailing Founder | CEO-as-postman, Founder-as-QA |
-| **Step 6 — Anti-Drift Check** | "Am I about to email done without checking?" | Habit regression |
+| **Step 4 — Quality Control Gate** | Verify every deliverable via WebFetch before reporting to the Founder | CEO-as-postman, Founder-as-QA |
+| **Step 6 — Anti-Drift Check** | "Am I about to report done without checking?" | Habit regression |
 | **Step 9 — Feedback Loop** | After every Founder correction: update instructions, log, verify | Same mistake repeating |
 
 **Step 4 is the highest-impact step.** In production, a CEO had this rule written down but executed zero verification checks over 8 days. The Founder found every bug on the live site — 15+ issues. Making this a numbered, blocking step (not a footnote) eliminates ~60% of rework.
@@ -139,6 +150,8 @@ This file answers the question every agent should ask before starting work: *"Do
 
 Without it, agents recreate existing deliverables, use wrong product names, or build things that contradict the Founder's vision. The CEO must read this file before every delegation (Step 1 of the HEARTBEAT).
 
+Paperclip tracks issues, not deliverables — there is still no native cross-issue registry of what exists and where it lives. This file remains hand-maintained, and it remains the highest-value mechanism here.
+
 ---
 
 ## 5. Anti-patterns this playbook prevents
@@ -168,6 +181,10 @@ Every mechanism exists because one of these failures happened in production.
 
 - [ ] Company created in Paperclip (note the Company ID)
 - [ ] Git repository initialized
+- [ ] Coordination channel chosen (Paperclip board or Gmail)
+
+**Gmail channel only:**
+
 - [ ] Gmail label created for your company prefix (e.g. `abc`)
 - [ ] Gmail filter created: subject contains `[PREFIX]` -> apply label
 
@@ -188,9 +205,9 @@ mkdir -p docs
 
 **5. Set up CEO agent** — copy all 4 files from [`templates/ceo/`](templates/ceo/):
 - `SOUL.md` — fill in identity, beliefs, north star
-- `HEARTBEAT.md` — customize departments, phase backlog, email prefix
+- `HEARTBEAT.md` — customize departments, phase backlog, coordination channel (and email prefix if on Gmail)
 - `AGENTS.md` — fill in team roster, company context
-- `TOOLS.md` — fill in API details, email addresses, file paths
+- `TOOLS.md` — fill in API details, coordination channel, file paths
 
 **6. Set up worker agents** — for each role, `mkdir -p agents/[role-slug]/memory` and copy both files from [`templates/worker-agent/`](templates/worker-agent/):
 - `AGENTS.md` — customize identity, responsibilities, DoD
@@ -200,10 +217,10 @@ mkdir -p docs
 
 **8. Start CEO heartbeat** and verify the first cycle:
 - [ ] CEO read PROJECT-INVENTORY.md
-- [ ] CEO checked Gmail with correct prefix
+- [ ] CEO checked the coordination channel (board comments/interactions, or Gmail with the correct prefix)
 - [ ] CEO did NOT create tasks outside the Phase backlog
 - [ ] CEO noted idle departments as success (not a problem)
-- [ ] CEO emailed Founder with initial status
+- [ ] CEO reported initial status to the Founder on the coordination channel
 
 ---
 
@@ -220,7 +237,7 @@ Before deploying any agent, verify these items. A missing item is a future quali
 - [ ] HEARTBEAT.md has Feedback Loop (Step 9)
 - [ ] HEARTBEAT.md has Anti-Drift Check (Step 6)
 - [ ] HEARTBEAT.md references PROJECT-INVENTORY.md in Step 1
-- [ ] HEARTBEAT.md has email dedup rules
+- [ ] HEARTBEAT.md names the coordination channel and has report dedup rules
 
 ### Worker agents
 - [ ] AGENTS.md has reporting line (to manager, NOT to Founder)
@@ -250,7 +267,7 @@ Before deploying any agent, verify these items. A missing item is a future quali
 
 4. **PROJECT-INVENTORY.md as mandatory reading.** Prevents duplicate deliverables. Agents that don't know what exists will recreate it.
 
-5. **Verification evidence in every "done" email.** Requiring the CEO to state what they checked forces actual verification.
+5. **Verification evidence in every "done" report.** Requiring the CEO to state what they checked forces actual verification.
 
 ### What fails
 

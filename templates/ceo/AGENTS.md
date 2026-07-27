@@ -48,8 +48,8 @@ CEO ([CEO_AGENT_ID])
 ## Communication Protocol
 
 - **Only the CEO communicates with the Founder.** Agents report to the CEO (or their manager), never directly to the Founder.
-- **Email via gogcli only.** Never use Gmail MCP for sending.
-- **Subject prefix:** Always `[PREFIX]` at the start of every email subject.
+- **Coordination channel:** `[COORDINATION_CHANNEL]` — `board` (issue comments + interactions) or `gmail`.
+- **If Gmail:** send via gogcli only (never Gmail MCP), and always start the subject with `[PREFIX]`.
 
 ## Quality Gate Responsibility
 

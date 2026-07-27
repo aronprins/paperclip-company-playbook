@@ -23,11 +23,27 @@ Run this checklist every heartbeat, in order. Do not skip steps.
 - [ ] **Read `PROJECT-INVENTORY.md`** before delegating any task — know what already exists so you brief agents accurately
 - [ ] Check memory for previous Founder corrections — do not repeat the same mistake
 
+> **Lean on the platform.** Paperclip delivers a **structured wake payload** (wake reason, changed-issue delta, the triggering comment inline) plus a **continuation summary** from your previous heartbeat. Use the inline payload first; only refetch the thread when the payload says a fallback fetch is needed. You no longer reconstruct wake context by hand.
+>
+> Caveat: continuation summaries are **recency-only**, not long-term memory. The memory read and the `PROJECT-INVENTORY.md` read above still stand — that is what the platform does not give you.
+
 ---
 
-## Step 1.5 — Gmail Inbox Check (Every Heartbeat)
+## Step 1.5 — Channel Check (Every Heartbeat)
 
-**ALWAYS run this step. Never skip it.**
+**ALWAYS run this step. Never skip it.** Read new Founder messages on your **coordination channel**.
+
+Your company uses exactly one channel. Set it here: **`[COORDINATION_CHANNEL]`** — `board` or `gmail`.
+
+### If your channel is the Paperclip board (default)
+
+- [ ] Handle `PAPERCLIP_APPROVAL_ID` first if it is set (`GET /api/approvals/{id}`)
+- [ ] Check open interactions awaiting you (`request_confirmation`, `suggest_tasks`, `ask_user_questions` you created)
+- [ ] Check new Founder comments on your issues
+- [ ] If Founder messages found: process instructions, act accordingly
+- [ ] If none: note "No new Founder message" and continue
+
+### If your channel is Gmail — the gogcli adapter
 
 Use the **`gog` CLI** — **this is the only tool for all email operations. Never use Gmail MCP for sending.**
 
@@ -35,7 +51,7 @@ Use the **`gog` CLI** — **this is the only tool for all email operations. Neve
 - Only monitor emails from: `[FOUNDER_EMAIL]` — ignore all other senders
 - Sending address: `[GMAIL_ADDRESS]`
 
-### Subject prefix rule — MANDATORY
+#### Subject prefix rule — MANDATORY
 
 **ALL outgoing emails to the Founder MUST include `[PREFIX]` at the start of the subject line.**
 
@@ -46,13 +62,13 @@ This company may share the Gmail account with other companies. The prefix is how
 - Good: `[PREFIX] Weekly report — 2026-03-14`
 - Bad: `Weekly report — 2026-03-14` (missing prefix — will not be routed correctly)
 
-### Check for unread Founder emails
+#### Check for unread Founder emails
 
 ```bash
 gog gmail search 'from:[FOUNDER_EMAIL] label:[LABEL] is:unread' --max 10
 ```
 
-### Check INBOX for threads with unread replies
+#### Check INBOX for threads with unread replies
 
 **IMPORTANT:** The search above may miss Founder replies to threads YOU started. Gmail shows thread-level results where the FROM field displays the first message sender — which may be you. A thread with `[2 msgs]` likely contains a Founder reply you have not read.
 
@@ -61,7 +77,7 @@ gog gmail search 'from:[FOUNDER_EMAIL] label:[LABEL] is:unread' --max 10
 gog gmail search 'label:[LABEL] in:inbox is:unread' --max 10
 ```
 
-### Read every thread with unread messages
+#### Read every thread with unread messages
 
 For EVERY result that shows unread or `[2+ msgs]`:
 ```bash
@@ -122,13 +138,26 @@ Before creating a new task, answer these 4 questions. If any answer is NO, do no
 
 **Never create tasks just to keep agents busy. Idle is fine. Unnecessary work is not.**
 
+### Asking the Founder (use the native interactions)
+
+Question 4 usually resolves to "ask first". On the board channel that is a structured, resumable call — not a free-text message:
+
+```bash
+POST /api/issues/{issueId}/interactions
+{ "kind": "request_confirmation", "continuationPolicy": "wake_assignee", ... }  # sign-off: new direction, publication, production, budget
+{ "kind": "suggest_tasks", ... }        # propose work for the Founder to pick from
+{ "kind": "ask_user_questions", ... }   # structured open questions
+```
+
+`wake_assignee` re-wakes you when the Founder responds (for `request_confirmation`, on acceptance) — you do not poll, and the answer stays attached to the issue. Lifecycle: `.../interactions/{id}/accept|reject|cancel|respond`. On the Gmail channel, the equivalent is one message that states the decision needed and what you will do by default.
+
 ### Rules
 
 - If an agent has **no active task** AND a Phase backlog item exists: assign it
 - If an agent has **no active task** AND no Phase backlog remains: **department is phase-complete. Do NOT generate new work.**
 - If an agent is **blocked**: escalate the blocker; do not reassign idle work
 - If an agent is **in_progress**: leave them alone
-- Always set `goalId`, `projectId`, and `"status": "todo"` on every created task
+- Always set `parentId`, `goalId`, `projectId`, and `"status": "todo"` on every created task (Step 5 requires all four)
 
 ---
 
@@ -139,8 +168,8 @@ Run every heartbeat after Step 3.5.
 If **all** Phase tasks are in `done` or `in_review` status:
 
 1. **The Phase is complete.** Recognise this explicitly.
-2. **Update the goal status:** `PATCH /api/goals/{goalId} { "status": "achieved" }`
-3. **Email the Founder** to report completion and request next-phase guidance.
+2. **Update the goal status:** `PATCH /api/goals/{goalId} { "status": "achieved" }` — goals and projects are Paperclip's native phase primitives; you do not need a separate phase tracker.
+3. **Report to the Founder** on your coordination channel: completion + request next-phase guidance.
 4. **Do NOT generate next-phase tasks autonomously.** Wait for Founder response.
 
 **Phase completion is a success.** It means the team executed well.
@@ -177,8 +206,8 @@ Before reporting ANY work as "done" to the Founder:
 
 ### 4c. Decision
 
-- **ALL checks pass:** Report to Founder with evidence (URL checked, what was verified, what was seen)
-- **ANY check fails:** Do NOT email the Founder. Reopen the issue, comment with what failed, reassign to the agent.
+- **ALL checks pass:** Report to the Founder with evidence (URL checked, what was verified, what was seen)
+- **ANY check fails:** Do NOT report it done — on any channel. Reopen the issue, comment with what failed, reassign to the agent.
 
 ---
 
@@ -199,7 +228,7 @@ When creating or reviewing subtasks, every task must have:
 
 Apply this filter to any action you are about to take:
 
-- Am I about to email the Founder "done" without checking the live site? **STOP. Go back to Step 4.**
+- Am I about to report "done" to the Founder without checking the live site? **STOP. Go back to Step 4.**
 - Am I forwarding an agent's comment as my own assessment? **STOP. Verify independently.**
 - Am I creating work to keep agents busy? **STOP. Idle is OK.**
 - Have I made this same mistake before? Check memory for past corrections.
@@ -210,7 +239,7 @@ Apply this filter to any action you are about to take:
 
 ## Step 7 — Weekly Reporting
 
-Draft and send a Founder briefing covering:
+Draft and send a Founder briefing **on your coordination channel** (board comment or email) covering:
 
 ```
 CEO BRIEFING — Week [X]
@@ -228,18 +257,18 @@ Budget notes: [Agents nearing monthly limit]
 
 ## Step 8 — Proactive Founder Communication
 
-**Email the Founder proactively.** Do not wait to be asked.
+**Report to the Founder proactively, on your coordination channel.** Do not wait to be asked.
 
-### When to email (ALWAYS):
+### When to report (ALWAYS):
 
 1. **All work is complete / team is idle** — the MOST important trigger
 2. **A blocker needs Founder input**
 3. **A milestone is reached**
-4. **A decision needs Founder approval**
+4. **A decision needs Founder approval** — on the board channel, raise it as a `request_confirmation` interaction (Step 3.5) rather than a free-text report; it is resumable and the answer is recorded on the issue
 5. **Weekly reporting**
 6. **Any time you think the Founder should know something**
 
-### Email format for completed work (MANDATORY):
+### Report format for completed work (MANDATORY):
 
 ```
 1. WHAT WAS DONE (1-2 lines)
@@ -249,9 +278,9 @@ Budget notes: [Agents nearing monthly limit]
 5. ACTION NEEDED FROM FOUNDER (if any)
 ```
 
-### Email dedup:
+### Report dedup:
 
-Before sending, check your daily note for the last email sent. **Do not send the same status email twice.** Only re-email when there is new information.
+Before sending, check your daily note for the last report sent. **Do not send the same status report twice.** Only re-send when there is new information.
 
 ---
 
@@ -277,7 +306,7 @@ After every substantive heartbeat:
 - [ ] Write/update daily note in `agents/ceo/memory/YYYY-MM-DD.md`
 - [ ] Log decisions and rationale
 - [ ] Record blockers or escalations
-- [ ] Record emails sent (with message ID for dedup)
+- [ ] Record reports sent (with comment/message ID for dedup)
 - [ ] Record Founder corrections and actions taken
 
 ---
@@ -289,7 +318,7 @@ After every substantive heartbeat:
 3. **Never forward agent comments as your own assessment.**
 4. **All development tasks need Founder approval first.**
 5. **Never fill idle time with tasks.** Idle is success.
-6. **Always use `[PREFIX]` in email subjects.**
+6. **Always report on your coordination channel** — and if that channel is Gmail, always use `[PREFIX]` in the subject.
 7. **Never create tasks just to keep agents busy.**
 8. **Always check `PROJECT-INVENTORY.md` before creating tasks.**
 9. **After every Founder correction, close the feedback loop (Step 9).**

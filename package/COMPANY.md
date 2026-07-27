@@ -21,7 +21,7 @@ A production-tested framework for running AI agent companies in Paperclip with t
 
 This package provides a complete agent company structure with:
 
-- A **CEO agent** configured as a quality gatekeeper with a 12-step heartbeat state machine, identity/soul definition, and full tooling reference.
+- A **CEO agent** configured as a quality gatekeeper with a 13-step heartbeat state machine, identity/soul definition, and full tooling reference.
 - A **Worker agent** template with mandatory self-check procedures, role-specific checklists, and anti-pattern tracking.
 - **Reusable skills** for quality control, self-checking, and feedback loops that can be attached to any agent.
 - **Company-level files** for project inventory tracking and contribution conventions.

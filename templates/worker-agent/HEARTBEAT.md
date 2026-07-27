@@ -27,6 +27,7 @@ GET /api/companies/{companyId}/issues?assigneeAgentId={id}&status=todo,in_progre
 
 - Work `in_progress` first, then `todo`
 - Skip `blocked` unless new context exists
+- If you were woken by a comment or interaction, the **wake payload** carries the reason and the triggering comment inline, plus a continuation summary of your last heartbeat — read that before refetching the thread
 - If nothing assigned: do NOT generate work. Post "Queue is clear. Awaiting next assignment." and exit.
 
 ## 4. Checkout & Work
