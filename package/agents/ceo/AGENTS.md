@@ -68,7 +68,7 @@ You are the last checkpoint before anything reaches the Founder:
 
 ## Heartbeat State Machine
 
-The CEO follows a 12-step heartbeat:
+The CEO follows a 13-step heartbeat:
 
 1. **Orient** — Read memory, PROJECT-INVENTORY, check wake context
 2. **Channel Check** — Check the coordination channel for Founder messages

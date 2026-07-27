@@ -16,7 +16,7 @@ playbook/
 └── templates/
     ├── ceo/
     │   ├── SOUL.md        ← CEO identity, beliefs, anti-patterns
-    │   ├── HEARTBEAT.md   ← CEO heartbeat state machine (12 steps)
+    │   ├── HEARTBEAT.md   ← CEO heartbeat state machine (13 steps)
     │   ├── AGENTS.md      ← CEO context, team roster, quality gate
     │   └── TOOLS.md       ← API endpoints, coordination channel, file system
     ├── worker-agent/
@@ -95,7 +95,7 @@ Key sections:
 
 ### The CEO HEARTBEAT ([`templates/ceo/HEARTBEAT.md`](templates/ceo/HEARTBEAT.md))
 
-The HEARTBEAT is a state machine — 12 steps, always in the same order, no shortcuts. This is where quality control lives.
+The HEARTBEAT is a state machine — 13 steps, always in the same order, no shortcuts. This is where quality control lives.
 
 **The 5 steps that matter most:**
 

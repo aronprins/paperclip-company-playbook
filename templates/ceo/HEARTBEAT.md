@@ -157,7 +157,7 @@ POST /api/issues/{issueId}/interactions
 - If an agent has **no active task** AND no Phase backlog remains: **department is phase-complete. Do NOT generate new work.**
 - If an agent is **blocked**: escalate the blocker; do not reassign idle work
 - If an agent is **in_progress**: leave them alone
-- Always set `goalId`, `projectId`, and `"status": "todo"` on every created task
+- Always set `parentId`, `goalId`, `projectId`, and `"status": "todo"` on every created task (Step 5 requires all four)
 
 ---
 

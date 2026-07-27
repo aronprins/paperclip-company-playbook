@@ -47,13 +47,13 @@ Tasks to complete when importing this company package.
   - [ ] At least one goal created in Paperclip
   - [ ] Projects linked to goal
   - [ ] Issues created with clear acceptance criteria
-  - [ ] Every issue has `goalId`, `projectId`, and `status: todo`
+  - [ ] Every issue has `goalId`, `projectId`, `status: todo` — and `parentId` on every subtask
 
 ### 5. Verify First CEO Heartbeat
 
 - **Assignee:** CEO
 - **Priority:** Medium
-- **Description:** Run the first complete CEO heartbeat cycle and verify all 12 steps execute correctly.
+- **Description:** Run the first complete CEO heartbeat cycle and verify all 13 steps execute correctly.
 - **Acceptance Criteria:**
   - [ ] CEO read PROJECT-INVENTORY.md
   - [ ] CEO checked the coordination channel (board comments/interactions, or Gmail with correct prefix)
