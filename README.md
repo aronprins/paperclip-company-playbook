@@ -18,7 +18,7 @@ playbook/
     │   ├── SOUL.md        ← CEO identity, beliefs, anti-patterns
     │   ├── HEARTBEAT.md   ← CEO heartbeat state machine (12 steps)
     │   ├── AGENTS.md      ← CEO context, team roster, quality gate
-    │   └── TOOLS.md       ← API endpoints, email, file system
+    │   └── TOOLS.md       ← API endpoints, coordination channel, file system
     ├── worker-agent/
     │   ├── AGENTS.md      ← Worker identity, DoD, communication protocol
     │   └── HEARTBEAT.md   ← Worker heartbeat with self-check step
@@ -49,6 +49,17 @@ The templates are designed to be filled in, not read as-is. Every `[BRACKET]` is
 > If either layer is missing, the Founder becomes the QA department.
 
 This principle drives every template in this playbook.
+
+---
+
+## The coordination channel (pick one)
+
+The Founder and the CEO talk over exactly one **coordination channel**. Pick it before you start, and wire the heartbeat to it:
+
+- **Paperclip board (recommended default).** Issue comments plus interactions (`request_confirmation`, `suggest_tasks`, `ask_user_questions`). Nothing external to set up, and approvals are resumable — the assignee is re-woken when the Founder responds.
+- **Gmail via gogcli.** For teams that prefer email. Needs a Gmail label, a filter, and the `[PREFIX]` subject convention. See the Gmail adapter appendix in [`templates/ceo/TOOLS.md`](templates/ceo/TOOLS.md).
+
+Everything else in this playbook is channel-neutral. Where a step says "report to the Founder", read it as "on your coordination channel" — the verification that has to happen *before* the report never changes.
 
 ---
 
@@ -168,6 +179,10 @@ Every mechanism exists because one of these failures happened in production.
 
 - [ ] Company created in Paperclip (note the Company ID)
 - [ ] Git repository initialized
+- [ ] Coordination channel chosen (Paperclip board or Gmail)
+
+**Gmail channel only:**
+
 - [ ] Gmail label created for your company prefix (e.g. `abc`)
 - [ ] Gmail filter created: subject contains `[PREFIX]` -> apply label
 
@@ -188,9 +203,9 @@ mkdir -p docs
 
 **5. Set up CEO agent** — copy all 4 files from [`templates/ceo/`](templates/ceo/):
 - `SOUL.md` — fill in identity, beliefs, north star
-- `HEARTBEAT.md` — customize departments, phase backlog, email prefix
+- `HEARTBEAT.md` — customize departments, phase backlog, coordination channel (and email prefix if on Gmail)
 - `AGENTS.md` — fill in team roster, company context
-- `TOOLS.md` — fill in API details, email addresses, file paths
+- `TOOLS.md` — fill in API details, coordination channel, file paths
 
 **6. Set up worker agents** — for each role, `mkdir -p agents/[role-slug]/memory` and copy both files from [`templates/worker-agent/`](templates/worker-agent/):
 - `AGENTS.md` — customize identity, responsibilities, DoD
@@ -200,10 +215,10 @@ mkdir -p docs
 
 **8. Start CEO heartbeat** and verify the first cycle:
 - [ ] CEO read PROJECT-INVENTORY.md
-- [ ] CEO checked Gmail with correct prefix
+- [ ] CEO checked the coordination channel (board comments/interactions, or Gmail with the correct prefix)
 - [ ] CEO did NOT create tasks outside the Phase backlog
 - [ ] CEO noted idle departments as success (not a problem)
-- [ ] CEO emailed Founder with initial status
+- [ ] CEO reported initial status to the Founder on the coordination channel
 
 ---
 
@@ -220,7 +235,7 @@ Before deploying any agent, verify these items. A missing item is a future quali
 - [ ] HEARTBEAT.md has Feedback Loop (Step 9)
 - [ ] HEARTBEAT.md has Anti-Drift Check (Step 6)
 - [ ] HEARTBEAT.md references PROJECT-INVENTORY.md in Step 1
-- [ ] HEARTBEAT.md has email dedup rules
+- [ ] HEARTBEAT.md names the coordination channel and has report dedup rules
 
 ### Worker agents
 - [ ] AGENTS.md has reporting line (to manager, NOT to Founder)

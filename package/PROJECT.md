@@ -26,7 +26,7 @@ These files must exist before the company starts operating:
 | `agents/ceo/SOUL.md` | CEO identity, beliefs, anti-patterns — prevents identity drift |
 | `agents/ceo/HEARTBEAT.md` | CEO 12-step state machine — ensures quality checks run |
 | `agents/ceo/AGENTS.md` | CEO context, team roster, quality gate responsibility |
-| `agents/ceo/TOOLS.md` | API endpoints, email configuration, file system paths |
+| `agents/ceo/TOOLS.md` | API endpoints, coordination channel configuration, file system paths |
 | `agents/{role}/AGENTS.md` | Worker identity, responsibilities, Definition of Done |
 | `agents/{role}/HEARTBEAT.md` | Worker heartbeat with mandatory self-check |
 
