@@ -85,9 +85,9 @@ POST /api/issues/{issueId}/interactions/{id}/accept|reject|cancel|respond
 
 `continuationPolicy: "wake_assignee"` re-wakes you when the Founder responds — you do not poll.
 
-### Gmail adapter (only if `[COORDINATION_CHANNEL]` is `gmail`)
+### Gmail
 
-Use **gogcli** (`/usr/local/bin/gog`) for all email actions.
+See the Gmail adapter section below.
 
 ## File System
 
@@ -96,7 +96,9 @@ Use **gogcli** (`/usr/local/bin/gog`) for all email actions.
 - Documentation: `[COMPANY_ROOT_PATH]/docs/`
 - Agent configs: `[COMPANY_ROOT_PATH]/agents/`
 
-## Gmail adapter — commands
+## Gmail adapter (only if `[COORDINATION_CHANNEL]` is `gmail`)
+
+Use **gogcli** (`/usr/local/bin/gog`) for all email actions.
 
 ### Reading incoming mail
 ```bash

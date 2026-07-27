@@ -23,6 +23,10 @@ Run this checklist every heartbeat, in order. Do not skip steps.
 - [ ] **Read `PROJECT-INVENTORY.md`** before delegating any task — know what already exists so you brief agents accurately
 - [ ] Check memory for previous Founder corrections — do not repeat the same mistake
 
+> **Lean on the platform.** Paperclip delivers a **structured wake payload** (wake reason, changed-issue delta, the triggering comment inline) plus a **continuation summary** from your previous heartbeat. Use the inline payload first; only refetch the thread when the payload says a fallback fetch is needed. You no longer reconstruct wake context by hand.
+>
+> Caveat: continuation summaries are **recency-only**, not long-term memory. The memory read and the `PROJECT-INVENTORY.md` read above still stand — that is what the platform does not give you.
+
 ---
 
 ## Step 1.5 — Channel Check (Every Heartbeat)
@@ -133,6 +137,19 @@ Before creating a new task, answer these 4 questions. If any answer is NO, do no
 4. **Has the Founder approved this direction?** If NO, ask first.
 
 **Never create tasks just to keep agents busy. Idle is fine. Unnecessary work is not.**
+
+### Asking the Founder (use the native interactions)
+
+Question 4 usually resolves to "ask first". On the board channel that is a structured, resumable call — not a free-text message:
+
+```bash
+POST /api/issues/{issueId}/interactions
+{ "kind": "request_confirmation", "continuationPolicy": "wake_assignee", ... }  # sign-off: new direction, publication, production, budget
+{ "kind": "suggest_tasks", ... }        # propose work for the Founder to pick from
+{ "kind": "ask_user_questions", ... }   # structured open questions
+```
+
+`wake_assignee` re-wakes you when the Founder responds (for `request_confirmation`, on acceptance) — you do not poll, and the answer stays attached to the issue. Lifecycle: `.../interactions/{id}/accept|reject|cancel|respond`. On the Gmail channel, the equivalent is one message that states the decision needed and what you will do by default.
 
 ### Rules
 
@@ -247,7 +264,7 @@ Budget notes: [Agents nearing monthly limit]
 1. **All work is complete / team is idle** — the MOST important trigger
 2. **A blocker needs Founder input**
 3. **A milestone is reached**
-4. **A decision needs Founder approval**
+4. **A decision needs Founder approval** — on the board channel, raise it as a `request_confirmation` interaction (Step 3.5) rather than a free-text report; it is resumable and the answer is recorded on the issue
 5. **Weekly reporting**
 6. **Any time you think the Founder should know something**
 
